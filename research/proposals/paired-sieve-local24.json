@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "problem": "goldbach",
+  "base_revision": "297cc7b3c5ccb9223e3d42ff30f07115c84ecb2e",
+  "request_id": "paired-sieve-local24-v1",
+  "parent": {
+    "id": "L-goldbach-binary-pointwise-positivity",
+    "statement_sha256": "e14f2af0ceebde21345816fb72044035c2eff2be922b02234078a77003be19b1"
+  },
+  "motivation": {
+    "zh": "补充固定偶数分解的局部筛校验。与 FR-7004 的指定素数集合不同，本题问任意短窗口内两个候选下标的最优保证。",
+    "en": "Test a local sieve for a fixed even target. Unlike FR-7004 with its prescribed primes, this asks for a sharp two-hit guarantee in arbitrary short windows."
+  },
+  "tasks": [
+    {
+      "id": "L-goldbach-finite-paired-sieve-local24",
+      "statement": "let hit := fun (x y : Nat) => (x % 3 != 0 && y % 3 != 0) && (x % 5 != 0 && x % 7 != 0 && y % 5 != 0 && y % 7 != 0); (∀ p q : Nat, 46 < q → ∃ r : Nat, r < 3 ∧ 2 ≤ ((List.range 8).filter (fun j => hit (p + 2 * (r + 3 * j)) (q - 2 * (r + 3 * j)))).length) ∧ ((List.range 23).filter (fun i => hit (105 + 2 * i) (359 - 2 * i))) = [11]",
+      "plain_statement": {
+        "zh": "对自然数 p,q 且 q≥47，若 p+2i 和 q−2i 均不被 3、5、7 中任何一个整除，称 i 通过。0≤i<24 中至少两个不同的通过下标模 3 同余。取 (p,q)=(105,359)，0≤i<23 中恰有下标 11 通过。",
+        "en": "For natural p,q with q ≥ 47, a hit is an index i for which neither p+2i nor q−2i is divisible by 3, 5 or 7. Two distinct hits among 0 ≤ i < 24 share a residue modulo 3. For (105,359) the only hit among 0 ≤ i < 23 is 11."
+      },
+      "brief": {
+        "zh": "选模 3 的可用类 i=r+3j。八个 j 中模 5、7 至多排除四、三个位置，取满时必有重叠。按下标计数，交换两项可能给出同一无序对。",
+        "en": "Choose an admissible class i=r+3j modulo 3. Among eight positions, 5 and 7 exclude at most four and three respectively, with forced overlap if both maxima occur. Swapped pairs may count twice."
+      },
+      "source": "https://github.com/aon253286-design/Local24/tree/83e1a5afc6e2bcafe6a7a8c577c14cb608ff2bd6",
+      "program": "foundation",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "route": "representations"
+    }
+  ],
+  "links": [
+    {
+      "kind": "exploration",
+      "inputs": [
+        "L-goldbach-finite-paired-sieve-local24"
+      ],
+      "output": "L-goldbach-binary-pointwise-positivity",
+      "explanation": {
+        "zh": "当 p,q 为正奇数时，每个通过下标给出同一偶数的两个与 210 互素的加数。仍须排除大素因子导致的合数，不能由此推出父题。",
+        "en": "For positive odd starting values, each hit gives summands coprime to 210 at the same even target. Composites with larger factors remain possible, so this does not imply the parent."
+      }
+    }
+  ],
+  "route_note": {
+    "zh": "建议作为已公开证明的探索性基准，由维护者评估是否收录。无需 GRH 或其他研究台引理。",
+    "en": "Proposed for review as an exploratory benchmark with a public proof. No GRH or other desk lemmas required."
+  }
+}
